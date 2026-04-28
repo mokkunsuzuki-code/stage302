@@ -2,41 +2,61 @@
 
 ## Overview
 
-Stage302 introduces a proxy API layer between the REMEDA UI and the external Stage289 Verification API.
+Stage302 introduces a proxy API layer that connects the REMEDA UI to the external Stage289 Verification API.
+
+This stage transforms REMEDA from a UI-based prototype into a working SaaS architecture.
 
 ## Architecture
 
-```text
-Stage301 UI
-↓
-Stage302 Proxy API
-↓
-Stage289 Verification API
-↓
-accept / pending / reject
-Why Stage302 Matters
+Stage301 UI  
+↓  
+Stage302 Proxy API  
+↓  
+Stage289 Verification API  
+↓  
+accept / pending / reject  
 
-Stage301 proved that browser-based direct API access can be blocked by CORS.
+## Key Concept
 
-Stage302 solves this by introducing a server-side proxy layer.
+- UI = Display
+- API = Trust
+- Proxy = Enable
 
-Core Value
-Avoids browser CORS limitations
-Enables SaaS-style API architecture
-Keeps Stage289 as the external verification engine
-Converts REMEDA from UI demo into a working service structure
-Local Run
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python app.py
+Stage302 solves the browser CORS limitation by introducing a server-side proxy.
 
-Open:
+## What This Stage Proves
 
-http://127.0.0.1:3020
-Health Check
-http://127.0.0.1:3020/api/health
-License
+- External verification API can be used reliably
+- Browser CORS limitations can be bypassed safely
+- Verification results can be reproduced through an API layer
+- REMEDA can function as a real service
+
+## Example Output
+
+
+decision: accept
+trust_score: 1
+url_fetch_ok: true
+manifest_present: true
+
+
+## Important Note
+
+Signature errors may appear if the upstream API does not have a GPG private key configured.
+This does not affect verification results.
+
+## Live Service
+
+(Replace with your Render URL)
+https://stage302.onrender.com
+
+## Next Stage
+
+- API authentication (API keys)
+- Logging & persistence (SQLite)
+- Signed verification receipts (YubiKey / GPG)
+
+## License
 
 MIT License
 
