@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Stage302</title>
+</head>
+<body style="background:#0f172a;color:white;font-family:sans-serif">
+
+<h1>Stage302 REMEDA</h1>
+<p>Proxy API Verification</p>
+
+<input id="url" value="https://example.com" style="width:100%">
+
+<textarea id="manifest" style="width:100%;height:150px">
+{
+ "execution": true,
+ "identity": true,
+ "timestamp": true,
+ "workflow": "github-actions"
+}
+</textarea>
+
+<button onclick="run()">VERIFY</button>
+
+<h2 id="result">NOT VERIFIED</h2>
+<pre id="json"></pre>
+
+<script>
+async function run(){
+  const url = document.getElementById("url").value;
+  const manifest = JSON.parse(document.getElementById("manifest").value);
+
+  const res = await fetch("/api/verify",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({url,manifest})
+  });
+
+  const data = await res.json();
+
+  document.getElementById("result").innerText =
+    data.result?.decision || "UNKNOWN";
+
+  document.getElementById("json").innerText =
+    JSON.stringify(data,null,2);
+}
+</script>
+
+</body>
+</html>
