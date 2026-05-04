@@ -1,63 +1,42 @@
-# Stage302: REMEDA Proxy API
+# REMEDA Stage319 — API Key + AI Vulnerability Proof Input
 
-## Overview
+Stage319 turns Stage318 from a sales-ready landing page into a usable product prototype.
 
-Stage302 introduces a proxy API layer that connects the REMEDA UI to the external Stage289 Verification API.
+## What Stage319 adds
 
-This stage transforms REMEDA from a UI-based prototype into a working SaaS architecture.
+- API key auto issuance
+- AI vulnerability result input form
+- API-key protected verification
+- Proof JSON generation
+- Proof URL output
 
-## Architecture
+## Flow
 
-Stage301 UI  
-↓  
-Stage302 Proxy API  
-↓  
-Stage289 Verification API  
-↓  
-accept / pending / reject  
+AI vulnerability result  
+→ API key  
+→ Verification  
+→ Proof URL
 
-## Key Concept
+## Run locally
 
-- UI = Display
-- API = Trust
-- Proxy = Enable
+```bash
+cd ~/Desktop/test/stage319
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python app.py
 
-Stage302 solves the browser CORS limitation by introducing a server-side proxy.
+Open:
 
-## What This Stage Proves
+http://127.0.0.1:3190
 
-- External verification API can be used reliably
-- Browser CORS limitations can be bypassed safely
-- Verification results can be reproduced through an API layer
-- REMEDA can function as a real service
+Health check:
 
-## Example Output
+curl http://127.0.0.1:3190/api/health
+Stage
 
+319
 
-decision: accept
-trust_score: 1
-url_fetch_ok: true
-manifest_present: true
+License
 
-
-## Important Note
-
-Signature errors may appear if the upstream API does not have a GPG private key configured.
-This does not affect verification results.
-
-## Live Service
-
-(Replace with your Render URL)
-https://stage302.onrender.com
-
-## Next Stage
-
-- API authentication (API keys)
-- Logging & persistence (SQLite)
-- Signed verification receipts (YubiKey / GPG)
-
-## License
-
-MIT License
-
-Copyright (c) 2025 Motohiro Suzuki
+MIT License (c) 2025 Motohiro Suzuki
